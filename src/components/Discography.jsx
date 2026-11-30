@@ -1,6 +1,7 @@
 import { memo, useMemo, useState } from 'react';
 import { releases } from '../data/artist.js';
 import { TYPE_RU, ruDate } from '../lib/format.js';
+import { asset } from '../lib/asset.js';
 
 const FILTERS = [
   ['ALL', 'Всё'],
@@ -25,7 +26,7 @@ const Card = memo(function Card({ r }) {
   return (
     <a className="card" href={r.url} target="_blank" rel="noopener noreferrer">
       <span className="card-art">
-        {r.thumb && <img src={r.thumb} alt="" width="256" height="256" loading="lazy" decoding="async" />}
+        {r.thumb && <img src={asset(r.thumb)} alt="" width="256" height="256" loading="lazy" decoding="async" />}
         <span className={'card-type ' + r.type}>{TYPE_RU[r.type]}</span>
         {r.guest && <span className="card-guest">FEAT</span>}
         <span className="card-hov">

@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { TYPE_RU, plural, ruDate } from '../lib/format.js';
+import { asset } from '../lib/asset.js';
 
 const MAX_CHIPS = 7;
 
@@ -45,7 +46,7 @@ export const Stand = memo(function Stand({ featured, active, onSelect }) {
             aria-selected={i === active}
             aria-label={`${r.title}, ${r.year}`}
           >
-            <img src={r.thumb} alt="" width="256" height="256" loading="lazy" decoding="async" />
+            <img src={asset(r.thumb)} alt="" width="256" height="256" loading="lazy" decoding="async" />
             <b>{r.year}</b>
           </button>
         ))}

@@ -3,6 +3,7 @@ import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import { releases, scTracks } from './data/artist.js';
 import { artist } from './data/content.js';
 import { norm } from './lib/format.js';
+import { asset } from './lib/asset.js';
 import { useReveal } from './hooks/useReveal.js';
 import { useScrollProgress } from './hooks/useScrollProgress.js';
 
@@ -24,7 +25,7 @@ const Scene = lazy(() => import('./three/Scene.jsx'));
 
 /** Релизы, попадающие на «стенд» и в 3D: только свои и только с обложкой. */
 const FEATURED = releases.filter((r) => r.cover && !r.guest).slice(0, 16);
-const COVERS = FEATURED.map((r) => r.cover);
+const COVERS = FEATURED.map((r) => asset(r.cover));
 /** Стартуем с полноформатного альбома: он и важнее синглов, и даёт плотное облако. */
 const START = Math.max(0, FEATURED.findIndex((r) => r.type === 'ALBUM'));
 const TRACKS = scTracks.slice(0, 18);

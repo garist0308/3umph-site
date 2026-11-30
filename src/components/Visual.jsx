@@ -2,6 +2,7 @@ import { memo } from 'react';
 import { releases } from '../data/artist.js';
 import { facts, people, visualMotifs } from '../data/content.js';
 import { ruDate } from '../lib/format.js';
+import { asset } from '../lib/asset.js';
 
 const WITH_COVER = releases.filter((r) => r.thumb);
 
@@ -28,7 +29,7 @@ export const Visual = memo(function Visual() {
           {WITH_COVER.map((r) => (
             <img
               key={r.full}
-              src={r.thumb}
+              src={asset(r.thumb)}
               alt={`${r.title} — ${ruDate(r.date)}`}
               title={`${r.title} — ${ruDate(r.date)}`}
               width="256"

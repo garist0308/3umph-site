@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef } from 'react';
 import { useSoundCloud } from '../hooks/useSoundCloud.jsx';
 import { fmt, nf, ruDate } from '../lib/format.js';
+import { asset } from '../lib/asset.js';
 import { artist } from '../data/content.js';
 import { scTotals } from '../data/artist.js';
 
@@ -24,7 +25,7 @@ export const Player = memo(function Player({ tracks, featured, resolveCover, onN
 
   const cur = tracks[index];
   const coverIndex = cur ? resolveCover(cur.title) : null;
-  const art = coverIndex != null ? featured[coverIndex].cover : '/img/artist.webp';
+  const art = asset(coverIndex != null ? featured[coverIndex].cover : '/img/artist.webp');
   const progress = dur ? Math.min(1, pos / dur) : 0;
 
   useEffect(() => {
