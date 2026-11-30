@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "check:sampler": "node scripts/preview-sampler.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.1",
